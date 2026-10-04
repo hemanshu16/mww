@@ -9,7 +9,6 @@ import {
   Menu,
   X,
   ChevronDown,
-  Search,
   Wallet,
   WalletCards,
 } from 'lucide-react'
@@ -101,8 +100,18 @@ function NavList({
 
 function SidebarBrand() {
   return (
-    <div className="flex h-[88px] items-center px-5">
-      <img src="/logo-lockup.png" alt="Monarch Worldwide Express" className="h-11 w-auto" />
+    <div
+      className="flex h-[88px] items-center justify-center gap-2.5 px-4"
+      aria-label="Monarch Worldwide Express"
+    >
+      {/* multiply blends away the JPEG's off-white backdrop against the sidebar */}
+      <img src="/logo.jpeg" alt="" className="h-10 w-auto shrink-0 mix-blend-multiply" />
+      <div className="flex flex-col leading-none">
+        <span className="text-[22px] font-extrabold tracking-[0.14em] text-[#10335A]">MONARCH</span>
+        <span className="mt-1 text-[9.5px] font-semibold tracking-[0.06em] text-[#E8690F]">
+          WORLDWIDE EXPRESS
+        </span>
+      </div>
     </div>
   )
 }
@@ -171,16 +180,6 @@ export function DashboardLayout() {
           >
             <Menu className="size-5" />
           </Button>
-
-          {/* Search */}
-          <div className="relative hidden max-w-[580px] flex-1 sm:block">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-subtle" />
-            <input
-              type="text"
-              placeholder="Search bookings, tracking…"
-              className="h-10 w-full min-w-[220px] rounded-[10px] border border-border bg-blue-50 pl-9 pr-3 text-sm text-foreground placeholder:text-subtle focus:border-blue-500 focus:bg-card focus:outline-none focus:ring-[3px] focus:ring-blue-500/15"
-            />
-          </div>
 
           <div className="ml-auto flex items-center gap-3">
             {wallet.data && (
