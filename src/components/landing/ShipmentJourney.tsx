@@ -3,7 +3,7 @@ import { CourierPackage3D } from './CourierPackage3D'
 
 export function ShipmentJourney() {
   return (
-    <section className="sec journey-sec">
+    <section className="sec journey-sec" id="journey">
       <div className="journey-atmosphere" aria-hidden="true">
         <span className="atmo-blob atmo-left" />
         <span className="atmo-blob atmo-mid" />
