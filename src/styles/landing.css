@@ -216,8 +216,12 @@
   .intro-panel{
     position:absolute;top:0;left:0;right:0;height:112vh;padding-bottom:12vh;
     display:grid;place-items:center;
-    background:radial-gradient(120% 80% at 50% 38%,#16346F 0%,var(--navy) 62%);
+    /* light sheet: fades to #EEF3FA, the page colour before React mounts, so the
+       load reads as one continuous light tone with no dark flash */
+    background:radial-gradient(120% 80% at 50% 38%,#FFFFFF 0%,#EEF3FA 68%);
     border-radius:0 0 50% 50% / 0 0 12vh 12vh;
+    /* shadow under the curved edge so the sheet visibly peels off the video */
+    box-shadow:0 28px 60px -18px rgba(6,14,36,.38);
     will-change:transform;
   }
   /* keyframes, not a transition: a transition can be skipped if the first-load main
@@ -226,11 +230,11 @@
   .intro-content{display:flex;flex-direction:column;align-items:center;gap:18px}
   .intro.lift .intro-content{animation:introContentOut .4s ease forwards}
   .intro-mark{overflow:visible}
-  .intro-mark .stroke{fill:none;stroke:#fff;stroke-width:30;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:1;stroke-dashoffset:1;animation:introDraw .75s cubic-bezier(.65,0,.35,1) .1s forwards}
+  .intro-mark .stroke{fill:none;stroke:var(--ink);stroke-width:30;stroke-linejoin:miter;stroke-miterlimit:10;stroke-dasharray:1;stroke-dashoffset:1;animation:introDraw .75s cubic-bezier(.65,0,.35,1) .1s forwards}
   .intro-mark .wing{fill:var(--amber);transform-box:fill-box;transform-origin:center;transform:scale(0);opacity:0;animation:introWing .4s cubic-bezier(.34,1.56,.64,1) .62s forwards}
   .intro-mark .wing.r{animation-delay:.7s}
-  .intro-word{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;color:#fff;text-align:center;line-height:1.1;opacity:0;transform:translateY(10px);animation:introWord .5s var(--ease) .45s forwards}
-  .intro-word small{display:block;margin-top:6px;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--sky)}
+  .intro-word{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-align:center;line-height:1.1;opacity:0;transform:translateY(10px);animation:introWord .5s var(--ease) .45s forwards}
+  .intro-word small{display:block;margin-top:6px;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
   @keyframes introDraw{to{stroke-dashoffset:0}}
   @keyframes introWing{to{transform:none;opacity:1}}
   @keyframes introWord{to{opacity:1;transform:none}}

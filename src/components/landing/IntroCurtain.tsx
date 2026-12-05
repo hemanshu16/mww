@@ -1,6 +1,6 @@
 import type { IntroPhase } from '@/hooks/useIntroPhase'
 
-/** Navy intro curtain — phase and timing live in useIntroPhase. */
+/** Light intro curtain — phase and timing live in useIntroPhase. */
 export function IntroCurtain({ phase }: { phase: IntroPhase }) {
   if (phase === 'done') return null
 
