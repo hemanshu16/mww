@@ -137,7 +137,7 @@ export function Hero() {
     >
       <div className="hero-bg">
         {reducedMotion ? (
-          <img src={`/videos/hero/${HERO_VIDEOS[active].id}-poster.jpg`} alt="" className="is-active" />
+          <img src={`/videos/hero/${HERO_VIDEOS[active].id}-poster.jpg`} alt="" className="is-active" data-clip={HERO_VIDEOS[active].id} />
         ) : (
           HERO_VIDEOS.map((video, i) =>
             failed[video.id] ? (
@@ -146,6 +146,7 @@ export function Hero() {
                 src={`/videos/hero/${video.id}-poster.jpg`}
                 alt=""
                 className={slideClass(i)}
+                data-clip={video.id}
               />
             ) : (
               <video
@@ -154,6 +155,7 @@ export function Hero() {
                   videoRefs.current[i] = el
                 }}
                 className={slideClass(i)}
+                data-clip={video.id}
                 autoPlay
                 muted
                 loop
@@ -175,9 +177,6 @@ export function Hero() {
       <div className="wrap hero-inner">
         <div className="hero-main">
           <div className="hero-copy">
-            <Reveal as="span" className="eyebrow">
-              Global logistics partner · Since 2001
-            </Reveal>
             {/* Each line slides up from behind its own mask (see .hero-title in landing.css). */}
             <h1 className="hero-title">
               <span className="line">
@@ -189,10 +188,26 @@ export function Hero() {
                 </span>
               </span>
             </h1>
+            {/* Straight on the video, no card: an amber pill (echoes "One shipment") and a
+                light glass pill like the header — both carry their own background, so
+                they read over dark hulls and pale sky alike. */}
+            <Reveal as="div" delay={2} className="hero-cta">
+              <a href="#contact" className="btn btn-amber">
+                Request a quote
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M4 10L10 4M5 4h5v5" />
+                </svg>
+              </a>
+              <a href="#track" className="btn btn-glass">
+                Track shipment
+              </a>
+            </Reveal>
           </div>
+          {/* Now-showing caption (.hero-now): counter + label roll up from a mask on every change
+              (remounted by key). Hidden from screen readers — the selected tab says it. */}
+          {/* TEMP: right-hand card hidden to preview the hero without it. Delete this
+              comment wrapper (this line and the closing one below) to bring it back.
           <Reveal as="div" delay={2} className="hero-aside">
-            {/* Now-showing caption: counter + label roll up from a mask on every change
-                (remounted by key). Hidden from screen readers — the selected tab says it. */}
             <div className="hero-now" aria-hidden="true">
               <span className="hero-now-count">
                 <span className="hero-roll">
@@ -224,6 +239,7 @@ export function Hero() {
               </a>
             </div>
           </Reveal>
+          */}
         </div>
       </div>
 
