@@ -8,7 +8,7 @@ export function Stats() {
   const docs = useCountUp<HTMLSpanElement>(20)
 
   return (
-    <section className="sec">
+    <section className="sec stats-sec">
       <div className="wrap">
         <div className="stats">
           <Reveal className="stat">

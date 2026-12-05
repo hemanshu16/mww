@@ -48,7 +48,7 @@ export function TrackSection() {
   }
 
   return (
-    <section className="sec" id="track">
+    <section className="sec track-block" id="track">
       <div className="wrap">
         <Reveal className="track-sec">
           <span className="eyebrow" style={{ justifyContent: 'center' }}>
