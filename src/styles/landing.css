@@ -9,8 +9,10 @@
     --ink:#0C1E45;
     --ink-soft:#26365B;
     --body-txt:#47587B;
-    --muted:#6E7E9F;
-    --muted-2:#9AA8C4;
+    /* muted / muted-2 / amber-ink are tuned to clear WCAG AA 4.5:1 on paper,
+       wash and wash-2 — don't lighten them without re-checking contrast. */
+    --muted:#56688C;
+    --muted-2:#5A6B8E;
     --line:#E4EAF4;
     --line-2:#D6E0F0;
     --navy:#0C1E45;
@@ -19,7 +21,8 @@
     --azure:#2E6BE6;
     --azure-soft:#EAF1FE;
     --sky:#AECCFF;
-    --amber:#E28C22;
+    --amber:#E28C22;      /* fills, icons, decoration — too light for text on white */
+    --amber-ink:#A85A08;  /* amber for text on light backgrounds (5:1 on white) */
     --amber-soft:#F0A93B;
     --green:#22A06B;
     --green-soft:#E6F5EE;
@@ -55,7 +58,7 @@
 
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
   .em{font-family:var(--serif);font-style:italic;font-weight:400}
-  .amber{color:var(--amber)}
+  .amber{color:var(--amber-ink)}
 
   .eyebrow{
     font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
@@ -87,10 +90,8 @@
   .nav-links a{transition:color .2s}
   .nav-links a:hover{color:#fff}
   header.scrolled .nav-links a:hover{color:var(--ink)}
-  .nav-links .nav-login{padding:7px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.32)}
-  .nav-links .nav-login:hover{border-color:#fff;color:#fff}
-  header.scrolled .nav-links .nav-login{border-color:var(--line-2)}
-  header.scrolled .nav-links .nav-login:hover{border-color:var(--azure);color:var(--ink)}
+  .nav-links .nav-menu-cta{display:none}
+  .nav-links.open a.nav-menu-cta{margin-top:10px;padding:13px 0;text-align:center;border-top:0;border-radius:12px;background:var(--azure);color:#fff;font-weight:600}
   .nav-cta{display:flex;align-items:center;gap:14px}
   .btn{font-family:var(--display);font-weight:500;font-size:14.5px;padding:11px 20px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:all .25s var(--ease);white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
   /* .btn.btn-x (not just .btn-x) so these reliably outrank .monarch-landing a{color:inherit} —
@@ -101,7 +102,8 @@
   header.scrolled .btn.btn-ghost:hover{border-color:var(--azure);background:var(--azure-soft)}
   .btn.btn-primary{background:var(--azure);color:#fff;box-shadow:0 10px 26px -10px rgba(46,107,230,.6)}
   .btn.btn-primary:hover{background:#2560d6;transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(46,107,230,.7)}
-  .btn.btn-amber{background:var(--amber);color:#fff;border-color:#fff;box-shadow:0 10px 26px -10px rgba(226,140,34,.55)}
+  /* navy text, not white: white on --amber is only 2.6:1, navy is 6.2:1 */
+  .btn.btn-amber{background:var(--amber);color:var(--ink);border-color:#fff;box-shadow:0 10px 26px -10px rgba(226,140,34,.55)}
   .btn.btn-amber:hover{background:#cf7d18;transform:translateY(-2px)}
   .menu-toggle{display:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px;cursor:pointer}
   header.scrolled .menu-toggle{background:#fff;border-color:var(--line-2)}
@@ -127,7 +129,11 @@
   .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
   .hero-actions .btn{padding:14px 26px;font-size:15.5px}
 
-  .hero-carousel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-top:18px;margin-top:36px;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-controls{display:flex;align-items:flex-start;gap:20px;padding-top:18px;margin-top:36px;border-top:1px solid rgba(255,255,255,.16)}
+  .hero-carousel{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .hero-pause{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.45);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+  .hero-pause:hover{background:rgba(255,255,255,.18);border-color:#fff}
+  .hero.is-paused .hero-tab.active .hero-tab-track i{animation-play-state:paused}
   .hero-tab{background:none;border:none;padding:0;text-align:left;cursor:pointer;color:rgba(255,255,255,.5);transition:color .25s}
   .hero-tab:hover{color:rgba(255,255,255,.85)}
   .hero-tab.active{color:#fff}
@@ -231,7 +237,7 @@
   .stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
   .stat::after{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:linear-gradient(90deg,var(--azure),transparent)}
   .stat .num{font-family:var(--display);font-weight:700;font-size:42px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
-  .stat .num .u{color:var(--amber);font-size:.6em}
+  .stat .num .u{color:var(--amber-ink);font-size:.6em}
   .stat .cap{font-size:13.5px;color:var(--muted);margin-top:10px;font-family:var(--mono);letter-spacing:.02em}
 
   /* services */
@@ -252,7 +258,7 @@
   .map-wrap svg{display:block;width:100%;height:auto}
   .net-feats{display:flex;flex-direction:column;gap:6px;margin-top:26px}
   .net-feat{display:flex;gap:14px;padding:16px 0;border-top:1px solid var(--line)}
-  .net-feat .k{font-family:var(--mono);color:var(--amber);font-size:13px;flex:none;width:44px}
+  .net-feat .k{font-family:var(--mono);color:var(--amber-ink);font-size:13px;flex:none;width:44px}
   .net-feat .v h4{font-family:var(--display);font-weight:600;font-size:16px;margin-bottom:3px;color:var(--ink)}
   .net-feat .v p{font-size:14px;color:var(--muted)}
 
@@ -260,7 +266,7 @@
   .values{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .value{border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;background:var(--paper);transition:all .3s var(--ease);box-shadow:var(--shadow-sm)}
   .value:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:rgba(46,107,230,.3)}
-  .value .vn{font-family:var(--mono);font-size:12px;color:var(--amber);margin-bottom:14px}
+  .value .vn{font-family:var(--mono);font-size:12px;color:var(--amber-ink);margin-bottom:14px}
   .value h4{font-family:var(--display);font-weight:600;font-size:17px;margin-bottom:8px;color:var(--ink)}
   .value p{font-size:13px;color:var(--muted);line-height:1.55}
 
@@ -437,7 +443,6 @@
     header.scrolled .nav-links.open{background:rgba(255,255,255,.98)}
     .nav-links.open a{padding:12px 0;font-size:16px;border-top:1px solid rgba(255,255,255,.08)}
     header.scrolled .nav-links.open a{border-top-color:var(--line)}
-    .nav-links.open .nav-login{margin-top:8px;text-align:center;border-radius:12px;padding:12px 0}
     .menu-toggle{display:block}
     .purpose{padding:44px 30px}
     .track-sec{padding:38px 24px}
@@ -464,10 +469,13 @@
     .doc-pop-formats{flex-direction:column;align-items:flex-start}
     .doc-accordion-head{padding:14px 18px}
     .hero .wrap{padding-top:112px}
-    .hero-carousel{gap:14px;margin-top:28px}
+    .hero-controls{gap:12px;margin-top:28px}
+    .hero-carousel{gap:14px}
     .hero-tab .name{font-size:11.5px}
-    .nav-cta .btn-ghost:not(.nav-login){display:none}
-    .nav-cta .nav-login{padding:9px 14px;font-size:13px}
+    /* Both header buttons collide with the wordmark at phone widths; the quote
+       CTA moves into the open menu instead (.nav-menu-cta). */
+    .nav-cta .btn{display:none}
+    .nav-links.open .nav-menu-cta{display:block}
     .form{padding:26px 22px}
   }
   @media(prefers-reduced-motion:reduce){

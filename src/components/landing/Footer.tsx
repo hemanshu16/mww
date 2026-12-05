@@ -15,7 +15,6 @@ const SERVICE_LINKS = [
 
 const SUPPORT_LINKS = [
   { label: 'Track Shipment', href: '#track' },
-  { label: 'Client Login', href: '/login' },
   { label: 'Documents', href: '#documents' },
   { label: 'Request a Quote', href: '#contact' },
 ]

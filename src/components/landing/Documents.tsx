@@ -45,7 +45,7 @@ const CATEGORY_ICON: Record<DocCategory, ReactNode> = {
 }
 
 const CATEGORY_VAR: Record<DocCategory, string> = {
-  Shipping: 'amber',
+  Shipping: 'amber-ink',
   Customs: 'azure',
   Declarations: 'purple',
   'Authority Letters': 'teal',
@@ -216,10 +216,12 @@ export function Documents() {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <div className="docs-cats" role="tablist">
+          <div className="docs-cats" role="group" aria-label="Filter documents by category">
             {FILTERS.map((filter) => (
               <button
                 key={filter}
+                type="button"
+                aria-pressed={filter === active}
                 className={filter === active ? 'doc-tab active' : 'doc-tab'}
                 onClick={() => setActive(filter)}
               >

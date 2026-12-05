@@ -19,35 +19,56 @@ export function Hero() {
   const [reducedMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   )
+  // WCAG 2.2.2: anything that moves for more than 5s needs a way to stop it.
+  const [paused, setPaused] = useState(false)
+  const pausedRef = useRef(paused)
+  const inViewRef = useRef(true)
 
   // Auto-advance the carousel; resets whenever `active` changes, so a manual click restarts the clock too.
   useEffect(() => {
-    if (reducedMotion) return
+    if (reducedMotion || paused) return
     const id = setTimeout(() => {
       setActive((a) => (a + 1) % HERO_VIDEOS.length)
       setPlayCount((c) => c + 1)
     }, SLIDE_MS)
     return () => clearTimeout(id)
-  }, [active, reducedMotion])
+  }, [active, paused, reducedMotion])
 
-  // Pause all four clips when the hero scrolls out of view.
+  // Clips play only while the hero is on screen and the user hasn't paused.
+  useEffect(() => {
+    pausedRef.current = paused
+    syncVideos()
+  }, [paused])
+
+  function syncVideos() {
+    const shouldPlay = inViewRef.current && !pausedRef.current
+    for (const el of videoRefs.current) {
+      if (!el) continue
+      if (shouldPlay) el.play().catch(() => {})
+      else el.pause()
+    }
+  }
+
   useEffect(() => {
     if (reducedMotion) return
     const section = sectionRef.current
     if (!section) return
     const io = new IntersectionObserver(
       ([entry]) => {
-        for (const el of videoRefs.current) {
-          if (!el) continue
-          if (entry.isIntersecting) el.play().catch(() => {})
-          else el.pause()
-        }
+        inViewRef.current = entry.isIntersecting
+        syncVideos()
       },
       { threshold: 0.15 },
     )
     io.observe(section)
     return () => io.disconnect()
   }, [reducedMotion])
+
+  function togglePaused() {
+    // Resuming restarts the 6s clock, so restart the progress bar with it.
+    if (paused) setPlayCount((c) => c + 1)
+    setPaused((p) => !p)
+  }
 
   function selectSlide(index: number) {
     if (index === active) return
@@ -56,7 +77,7 @@ export function Hero() {
   }
 
   return (
-    <section className="hero" ref={sectionRef}>
+    <section className={paused ? 'hero is-paused' : 'hero'} ref={sectionRef}>
       <div className="hero-bg">
         {reducedMotion ? (
           <img src={`/videos/hero/${HERO_VIDEOS[active].id}-poster.jpg`} alt="" />
@@ -115,13 +136,8 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal
-          as="div"
-          delay={4}
-          className="hero-carousel"
-          role="tablist"
-          aria-label="Featured logistics services"
-        >
+        <Reveal as="div" delay={4} className="hero-controls">
+          <div className="hero-carousel" role="tablist" aria-label="Featured logistics services">
           {HERO_VIDEOS.map((video, i) => (
             <button
               key={video.id}
@@ -139,6 +155,26 @@ export function Hero() {
               <span className="name">{video.title}</span>
             </button>
           ))}
+          </div>
+          {!reducedMotion && (
+            <button
+              type="button"
+              className="hero-pause"
+              aria-label={paused ? 'Play slideshow' : 'Pause slideshow'}
+              onClick={togglePaused}
+            >
+              {paused ? (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <path d="M3 1.5v9l7.5-4.5z" />
+                </svg>
+              ) : (
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="1.5" width="2.8" height="9" rx=".6" />
+                  <rect x="7.2" y="1.5" width="2.8" height="9" rx=".6" />
+                </svg>
+              )}
+            </button>
+          )}
         </Reveal>
       </div>
     </section>

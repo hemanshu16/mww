@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { cn } from '@/lib/utils'
 
 const NAV_LINKS = [
@@ -41,9 +40,9 @@ export function Header() {
               {link.label}
             </a>
           ))}
-          <Link to="/login" className="nav-login" onClick={() => setMenuOpen(false)}>
-            Client Login
-          </Link>
+          <a href="#contact" className="nav-menu-cta" onClick={() => setMenuOpen(false)}>
+            Request a quote
+          </a>
         </div>
         <div className="nav-cta">
           <a href="#track" className="btn btn-ghost">

@@ -7,7 +7,10 @@ const TABS = [
   { label: 'Reference No.', placeholder: 'e.g. REF/RAJ/0912' },
 ]
 
-const STEPS = ['Locating shipment…', 'Contacting carrier network…', 'Fetching latest scan…']
+// The track card is light, so use the text-safe tones (sky #AECCFF was ~1.5:1 here).
+const RESULT_COLOR = { amber: 'var(--amber-ink)', sky: 'var(--azure)' } as const
+
+const STEPS =['Locating shipment…', 'Contacting carrier network…', 'Fetching latest scan…']
 
 export function TrackSection() {
   const [activeTab, setActiveTab] = useState(0)
@@ -62,11 +65,13 @@ export function TrackSection() {
           >
             Where is it right now?
           </h2>
-          <div className="tabs" role="tablist">
+          <div className="tabs" role="group" aria-label="Tracking number type">
             {TABS.map((tab, i) => (
               <button
                 key={tab.label}
+                type="button"
                 className={i === activeTab ? 'tab active' : 'tab'}
+                aria-pressed={i === activeTab}
                 onClick={() => setActiveTab(i)}
               >
                 {tab.label}
@@ -85,7 +90,11 @@ export function TrackSection() {
               Track shipment
             </button>
           </div>
-          <div className="track-result" style={{ color: result ? `var(--${result.color})` : undefined }}>
+          <div
+            className="track-result"
+            role="status"
+            style={{ color: result ? RESULT_COLOR[result.color] : undefined }}
+          >
             {result?.text}
           </div>
         </Reveal>

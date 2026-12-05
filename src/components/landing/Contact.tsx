@@ -70,38 +70,50 @@ export function Contact() {
           <p className="sub">Usually answered within one working day.</p>
           <div className="field-row">
             <div className="field">
-              <label>Full name</label>
-              <input type="text" placeholder="Your name" />
+              <label htmlFor="quote-name">Full name</label>
+              <input id="quote-name" name="name" type="text" autoComplete="name" placeholder="Your name" />
             </div>
             <div className="field">
-              <label>Company</label>
-              <input type="text" placeholder="Company name" />
-            </div>
-          </div>
-          <div className="field-row">
-            <div className="field">
-              <label>Email</label>
-              <input type="email" placeholder="you@company.com" />
-            </div>
-            <div className="field">
-              <label>Mobile</label>
-              <input type="tel" placeholder="+91" />
+              <label htmlFor="quote-company">Company</label>
+              <input
+                id="quote-company"
+                name="company"
+                type="text"
+                autoComplete="organization"
+                placeholder="Company name"
+              />
             </div>
           </div>
           <div className="field-row">
             <div className="field">
-              <label>From</label>
-              <input type="text" placeholder="Pickup city" />
+              <label htmlFor="quote-email">Email</label>
+              <input
+                id="quote-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                placeholder="you@company.com"
+              />
             </div>
             <div className="field">
-              <label>To</label>
-              <input type="text" placeholder="Destination city" />
+              <label htmlFor="quote-mobile">Mobile</label>
+              <input id="quote-mobile" name="mobile" type="tel" autoComplete="tel" placeholder="+91" />
             </div>
           </div>
           <div className="field-row">
             <div className="field">
-              <label>Mode</label>
-              <select>
+              <label htmlFor="quote-from">From</label>
+              <input id="quote-from" name="from" type="text" placeholder="Pickup city" />
+            </div>
+            <div className="field">
+              <label htmlFor="quote-to">To</label>
+              <input id="quote-to" name="to" type="text" placeholder="Destination city" />
+            </div>
+          </div>
+          <div className="field-row">
+            <div className="field">
+              <label htmlFor="quote-mode">Mode</label>
+              <select id="quote-mode" name="mode">
                 <option>Air freight</option>
                 <option>Sea freight</option>
                 <option>Door-to-door</option>
@@ -109,21 +121,29 @@ export function Contact() {
               </select>
             </div>
             <div className="field">
-              <label>Scope</label>
-              <select>
+              <label htmlFor="quote-scope">Scope</label>
+              <select id="quote-scope" name="scope">
                 <option>International</option>
                 <option>Domestic</option>
               </select>
             </div>
           </div>
           <div className="field">
-            <label>What are you shipping?</label>
-            <textarea placeholder="Contents, approx. weight & number of packages, preferred date…" />
+            <label htmlFor="quote-details">What are you shipping?</label>
+            <textarea
+              id="quote-details"
+              name="details"
+              placeholder="Contents, approx. weight & number of packages, preferred date…"
+            />
           </div>
           <button className="btn btn-amber" type="submit">
             Request my quote
           </button>
-          <div className="form-note" style={submitted ? { color: 'var(--amber)' } : undefined}>
+          <div
+            className="form-note"
+            role="status"
+            style={submitted ? { color: 'var(--amber-ink)' } : undefined}
+          >
             {submitted
               ? "✓ Thanks — your quote request is on its way. We'll reply within one working day."
               : 'Your details go straight to our team — never sold or shared.'}

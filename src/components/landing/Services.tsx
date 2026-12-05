@@ -73,7 +73,7 @@ export function Services() {
             Every route to your customer, <span className="em amber">handled end to end.</span>
           </h2>
           <p>
-            Four decades of shipping know-how, distilled into services built for exporters,
+            Over two decades of shipping know-how, distilled into services built for exporters,
             importers and everyday senders alike. Only what we genuinely operate — no filler.
           </p>
         </Reveal>
