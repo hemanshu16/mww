@@ -5,7 +5,7 @@ export function Stats() {
   const established = useCountUp<HTMLDivElement>(2001, 24)
   const domesticDays = useCountUp<HTMLSpanElement>(3)
   const intlDays = useCountUp<HTMLSpanElement>(7)
-  const docs = useCountUp<HTMLSpanElement>(20)
+  const countries = useCountUp<HTMLSpanElement>(220)
 
   return (
     <section className="sec stats-sec">
@@ -31,10 +31,10 @@ export function Stats() {
           </Reveal>
           <Reveal delay={3} className="stat">
             <div className="num">
-              <span ref={docs.ref}>{docs.value}</span>
+              <span ref={countries.ref}>{countries.value}</span>
               <span className="u">+</span>
             </div>
-            <div className="cap">Export documents, ready to download</div>
+            <div className="cap">Countries we deliver to</div>
           </Reveal>
         </div>
       </div>
