@@ -5,8 +5,8 @@ import { Reveal } from './Reveal'
 const SLIDE_MS = 7000
 
 const HERO_VIDEOS = [
-  { id: 'ocean', num: '01', title: 'Ocean Freight', caption: 'Bulk & containerised cargo' },
-  { id: 'air', num: '02', title: 'Air Freight', caption: 'Time-critical express' },
+  { id: 'air', num: '01', title: 'Air Freight', caption: 'Time-critical express' },
+  { id: 'ocean', num: '02', title: 'Ocean Freight', caption: 'Bulk & containerised cargo' },
   { id: 'domestic', num: '03', title: 'Domestic Logistics', caption: 'Pickup to doorstep, India-wide' },
 ] as const
 
