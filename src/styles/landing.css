@@ -197,6 +197,11 @@
   .hero-copy{max-width:720px}
   .hero .eyebrow{color:#DCE8FF;text-shadow:0 1px 2px rgba(0,0,0,.45)}
   .hero .eyebrow::before{background:linear-gradient(90deg,transparent,#DCE8FF)}
+  /* Tagline over the headline: rises in just before the first headline line. */
+  .hero-tagline{margin:0;opacity:0;transform:translateY(12px);animation:heroTagIn .8s cubic-bezier(.22,1,.36,1) .05s forwards}
+  .tagline-text .plane-icon{display:inline-block;vertical-align:-.18em;margin-left:.6em}
+  .hero-tagline .plane-icon{color:var(--amber-soft)}
+  @keyframes heroTagIn{to{opacity:1;transform:none}}
   .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.035em;margin:22px 0 0;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
   .hero h1 .em{font-size:1.06em;font-weight:400;color:var(--amber-soft)}
   /* Line-by-line mask reveal. The padding/negative margin keeps descenders and the
@@ -207,7 +212,7 @@
   @keyframes heroLineUp{to{transform:none}}
   /* While the intro curtain covers the page, hold every hero entrance so they
      play as it lifts instead of finishing unseen underneath it. */
-  .monarch-landing.intro-active .hero-title .line > span{animation:none}
+  .monarch-landing.intro-active .hero-title .line > span,.monarch-landing.intro-active .hero-tagline{animation:none}
   .monarch-landing.intro-active .hero .reveal{opacity:0;transform:translateY(28px)}
 
   /* ---------- intro curtain (timing lives in hooks/useIntroPhase.ts) ---------- */
@@ -235,6 +240,8 @@
   .intro-mark .wing.r{animation-delay:.7s}
   .intro-word{font-family:var(--display);font-weight:700;font-size:22px;letter-spacing:-.01em;color:var(--ink);text-align:center;line-height:1.1;opacity:0;transform:translateY(10px);animation:introWord .5s var(--ease) .45s forwards}
   .intro-word small{display:block;margin-top:6px;font-family:var(--mono);font-weight:400;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft)}
+  .intro-tag{margin-top:-6px;font-family:var(--mono);font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--azure);opacity:0;transform:translateY(8px);animation:introWord .45s var(--ease) .6s forwards}
+  .intro-tag .plane-icon{color:var(--amber)}
   @keyframes introDraw{to{stroke-dashoffset:0}}
   @keyframes introWing{to{transform:none;opacity:1}}
   @keyframes introWord{to{opacity:1;transform:none}}
@@ -578,7 +585,8 @@
   .foot-logo img{height:38px;width:auto;flex:none}
   .foot-logo span{font-family:var(--display);font-weight:700;font-size:18px;letter-spacing:-.01em;color:#102A43;line-height:1.25}
   .foot-logo small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.2em;font-weight:400;color:#64748B;margin-top:1px}
-  .foot-tagline{font-size:14.5px;color:#64748B;line-height:1.6;max-width:230px;margin:14px 0 18px}
+  .foot-tagline{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);line-height:1.6;margin:14px 0 18px}
+  .foot-tagline .plane-icon{color:var(--amber)}
   .foot-social{display:flex;align-items:center;gap:16px}
   .foot-social a{display:grid;place-items:center;padding:10px;margin:-10px;color:#173A6B;transition:color .2s,transform .2s var(--ease)}
   .foot-social a:hover{color:var(--amber);transform:translateY(-2px)}
@@ -664,6 +672,7 @@
     *{animation:none!important;transition-duration:.01ms!important}
     .reveal{opacity:1;transform:none}
     .hero-title .line > span{transform:none}
+    .hero-tagline{opacity:1;transform:none}
   }
   /* ===== global network / globe ===== */
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}

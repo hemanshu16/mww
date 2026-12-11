@@ -1,4 +1,5 @@
 import type { IntroPhase } from '@/hooks/useIntroPhase'
+import { TaglineText } from './Tagline'
 
 /** Light intro curtain — phase and timing live in useIntroPhase. */
 export function IntroCurtain({ phase }: { phase: IntroPhase }) {
@@ -23,6 +24,9 @@ export function IntroCurtain({ phase }: { phase: IntroPhase }) {
           <div className="intro-word">
             Monarch
             <small>Worldwide Express</small>
+          </div>
+          <div className="intro-tag">
+            <TaglineText iconSize={12} />
           </div>
         </div>
       </div>

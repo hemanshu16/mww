@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Reveal } from './Reveal'
+import { TaglineText } from './Tagline'
 
 // keep in sync with the .hero-tab.active .hero-tab-track i animation-duration in landing.css
 const SLIDE_MS = 7000
@@ -177,6 +178,9 @@ export function Hero() {
       <div className="wrap hero-inner">
         <div className="hero-main">
           <div className="hero-copy">
+            <p className="eyebrow hero-tagline">
+              <TaglineText />
+            </p>
             {/* Each line slides up from behind its own mask (see .hero-title in landing.css). */}
             <h1 className="hero-title">
               <span className="line">

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { TaglineText } from './Tagline'
 
 const COMPANY_LINKS = [
   { label: 'About Us', href: '#' },
@@ -105,9 +106,7 @@ export function Footer() {
                 </span>
               </a>
               <p className="foot-tagline">
-                Connecting businesses.
-                <br />
-                Powering possibilities.
+                <TaglineText iconSize={13} />
               </p>
               <div className="foot-social">
                 {SOCIALS.map(({ label, icon: Icon }) => (
